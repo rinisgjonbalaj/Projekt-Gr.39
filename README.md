@@ -43,4 +43,6 @@ Program në C++ për menaxhimin e pagave të punëtorëve. Llogarit pagën bruto
 
 ## Ekipi
 - Rinis Gjonbalaj
-- (shto anëtarët e tjerë këtu)
+- Diar Keka
+- Eljon Maksutaj
+- Ardit Ukaj
