@@ -20,6 +20,10 @@ struct Punetori {
 };
 
 // ---- punetoret.cpp (Pjesa 2) ----
+string lexoRresht();
+string lexoTekst();
+bool lexoNumerTePlote(int& numri);
+bool lexoNumer(double& numri);
 void shtoPunetorin(Punetori punetoret[], int& numri);
 int kerkoPunetorin(const Punetori punetoret[], int numri, string emri);
 void ndryshoPunetorin(Punetori punetoret[], int numri);

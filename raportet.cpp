@@ -11,13 +11,13 @@ void shfaqTabelen(const Punetori punetoret[], int numri) {
     }
 
     cout << fixed << setprecision(2);   // 2 shifra pas presjes
-    cout << left << setw(4) << "Nr" << setw(12) << "Emri" << setw(14) << "Pozita"
+    cout << left << setw(4) << "Nr" << setw(20) << "Emri" << setw(20) << "Pozita"
          << right << setw(6) << "Ore" << setw(10) << "Bruto" << setw(10) << "Neto" << endl;
-    cout << "------------------------------------------------------" << endl;
+    cout << "----------------------------------------------------------------------" << endl;
 
     for (int i = 0; i < numri; i++) {
-        cout << left << setw(4) << (i + 1) << setw(12) << punetoret[i].emri
-             << setw(14) << punetoret[i].pozita
+        cout << left << setw(4) << (i + 1) << setw(20) << punetoret[i].emri
+             << setw(20) << punetoret[i].pozita
              << right << setw(6) << punetoret[i].oret
              << setw(10) << llogaritBruto(punetoret[i])
              << setw(10) << llogaritNeto(punetoret[i]) << endl;

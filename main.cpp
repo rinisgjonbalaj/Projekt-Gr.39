@@ -30,9 +30,7 @@ int main() {
         cout << "9) Dil" << endl;
         cout << "Zgjedhja jote: ";
 
-        if (!(cin >> zgjedhja)) {
-            cin.clear();
-            cin.ignore(1000, '\n');
+        if (!lexoNumerTePlote(zgjedhja)) {
             zgjedhja = 0;
         }
 
@@ -43,9 +41,8 @@ int main() {
         } else if (zgjedhja == 2) {
             shfaqTabelen(punetoret, numri);
         } else if (zgjedhja == 3) {
-            string emri;
             cout << "Shkruaj emrin e punetorit: ";
-            cin >> emri;
+            string emri = lexoTekst();
             int vendi = kerkoPunetorin(punetoret, numri, emri);
             if (vendi == -1) {
                 cout << "Punetori nuk u gjet." << endl;

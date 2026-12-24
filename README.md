@@ -13,7 +13,7 @@ Program në C++ për menaxhimin e pagave të punëtorëve. Llogarit pagën bruto
 1. Instalo një kompajler të C++ (p.sh. g++).
 2. Klono repository-n:
    ```
-   git clone <linku-i-repository-t>
+   git clone https://github.com/rinisgjonbalaj/Projekt-Gr.39.git
    cd Projekt-Gr.39
    ```
 3. Kompajlo:
