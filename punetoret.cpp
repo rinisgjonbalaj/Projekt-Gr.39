@@ -1,7 +1,49 @@
 // Pjesa 2: shtimi, kërkimi, ndryshimi dhe fshirja e punëtorëve
+#include <cstdlib>
 #include <iostream>
+#include <sstream>
 #include "paga.h"
 using namespace std;
+
+// Lexon një rresht të tërë dhe heq hapësirat në fillim e në fund
+string lexoRresht() {
+    string rreshti;
+    if (!getline(cin, rreshti)) {
+        // Inputi u mbyll (p.sh. Ctrl+Z); pa këtë programi do të pyeste pa fund
+        cout << endl << "Inputi u mbyll." << endl;
+        exit(0);
+    }
+    size_t fillimi = rreshti.find_first_not_of(" \t\r");
+    if (fillimi == string::npos) {
+        return "";
+    }
+    size_t fundi = rreshti.find_last_not_of(" \t\r");
+    return rreshti.substr(fillimi, fundi - fillimi + 1);
+}
+
+// Përsërit pyetjen derisa të shkruhet diçka
+string lexoTekst() {
+    string teksti = lexoRresht();
+    while (teksti == "") {
+        cout << "Nuk mund te jete bosh. Provo perseri: ";
+        teksti = lexoRresht();
+    }
+    return teksti;
+}
+
+// Kthen true vetëm nëse i gjithë rreshti është numër i plotë ("160.5" nuk pranohet)
+bool lexoNumerTePlote(int& numri) {
+    istringstream rreshti(lexoRresht());
+    char teprica;
+    return (rreshti >> numri) && !(rreshti >> teprica);
+}
+
+// Njësoj, por pranon edhe numra me pikë dhjetore
+bool lexoNumer(double& numri) {
+    istringstream rreshti(lexoRresht());
+    char teprica;
+    return (rreshti >> numri) && !(rreshti >> teprica);
+}
 
 void shtoPunetorin(Punetori punetoret[], int& numri) {
     if (numri >= MAX_PUNETORE) {
@@ -10,8 +52,8 @@ void shtoPunetorin(Punetori punetoret[], int& numri) {
     }
 
     Punetori p;
-    cout << "Emri (pa hapesira): ";
-    cin >> p.emri;
+    cout << "Emri: ";
+    p.emri = lexoTekst();
 
     // Nuk lejojmë dy punëtorë me të njëjtin emër
     if (kerkoPunetorin(punetoret, numri, p.emri) != -1) {
@@ -19,28 +61,22 @@ void shtoPunetorin(Punetori punetoret[], int& numri) {
         return;
     }
 
-    cout << "Pozita (pa hapesira): ";
-    cin >> p.pozita;
+    cout << "Pozita: ";
+    p.pozita = lexoTekst();
 
     // Përsërit pyetjen derisa të futet numër i vlefshëm
-    cout << "Oret e punuara ne muaj: ";
-    while (!(cin >> p.oret) || p.oret < 0) {
-        cin.clear();
-        cin.ignore(1000, '\n');
+    cout << "Oret e punuara ne muaj (numer i plote): ";
+    while (!lexoNumerTePlote(p.oret) || p.oret < 0) {
         cout << "Vlere e pavlefshme. Provo perseri: ";
     }
 
     cout << "Paga per ore (EUR): ";
-    while (!(cin >> p.pagaPerOre) || p.pagaPerOre <= 0) {
-        cin.clear();
-        cin.ignore(1000, '\n');
+    while (!lexoNumer(p.pagaPerOre) || p.pagaPerOre <= 0) {
         cout << "Vlere e pavlefshme. Provo perseri: ";
     }
 
     cout << "Bonusi mujor (EUR, shkruaj 0 nese nuk ka): ";
-    while (!(cin >> p.bonusi) || p.bonusi < 0) {
-        cin.clear();
-        cin.ignore(1000, '\n');
+    while (!lexoNumer(p.bonusi) || p.bonusi < 0) {
         cout << "Vlere e pavlefshme. Provo perseri: ";
     }
 
@@ -63,7 +99,7 @@ int kerkoPunetorin(const Punetori punetoret[], int numri, string emri) {
 void ndryshoPunetorin(Punetori punetoret[], int numri) {
     string emri;
     cout << "Emri i punetorit qe do te ndryshohet: ";
-    cin >> emri;
+    emri = lexoTekst();
 
     int vendi = kerkoPunetorin(punetoret, numri, emri);
     if (vendi == -1) {
@@ -75,30 +111,26 @@ void ndryshoPunetorin(Punetori punetoret[], int numri) {
     cout << "1) Pozita  2) Oret  3) Paga per ore  4) Bonusi" << endl;
     cout << "Zgjedhja: ";
     int zgjedhja;
-    cin >> zgjedhja;
+    if (!lexoNumerTePlote(zgjedhja)) {
+        zgjedhja = 0;
+    }
 
     if (zgjedhja == 1) {
         cout << "Pozita e re: ";
-        cin >> punetoret[vendi].pozita;
+        punetoret[vendi].pozita = lexoTekst();
     } else if (zgjedhja == 2) {
-        cout << "Oret e reja: ";
-        while (!(cin >> punetoret[vendi].oret) || punetoret[vendi].oret < 0) {
-            cin.clear();
-            cin.ignore(1000, '\n');
+        cout << "Oret e reja (numer i plote): ";
+        while (!lexoNumerTePlote(punetoret[vendi].oret) || punetoret[vendi].oret < 0) {
             cout << "Vlere e pavlefshme. Provo perseri: ";
         }
     } else if (zgjedhja == 3) {
         cout << "Paga e re per ore: ";
-        while (!(cin >> punetoret[vendi].pagaPerOre) || punetoret[vendi].pagaPerOre <= 0) {
-            cin.clear();
-            cin.ignore(1000, '\n');
+        while (!lexoNumer(punetoret[vendi].pagaPerOre) || punetoret[vendi].pagaPerOre <= 0) {
             cout << "Vlere e pavlefshme. Provo perseri: ";
         }
     } else if (zgjedhja == 4) {
         cout << "Bonusi i ri: ";
-        while (!(cin >> punetoret[vendi].bonusi) || punetoret[vendi].bonusi < 0) {
-            cin.clear();
-            cin.ignore(1000, '\n');
+        while (!lexoNumer(punetoret[vendi].bonusi) || punetoret[vendi].bonusi < 0) {
             cout << "Vlere e pavlefshme. Provo perseri: ";
         }
     } else {
@@ -111,7 +143,7 @@ void ndryshoPunetorin(Punetori punetoret[], int numri) {
 void fshijPunetorin(Punetori punetoret[], int& numri) {
     string emri;
     cout << "Emri i punetorit qe do te fshihet: ";
-    cin >> emri;
+    emri = lexoTekst();
 
     int vendi = kerkoPunetorin(punetoret, numri, emri);
     if (vendi == -1) {
